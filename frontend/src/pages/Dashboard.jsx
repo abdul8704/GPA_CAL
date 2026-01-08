@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 import Modal from '../components/Modal';
 
@@ -23,8 +24,8 @@ const Dashboard = () => {
             const config = { headers: { Authorization: `Bearer ${token}` } };
 
             const [semRes, cgpaRes] = await Promise.all([
-                axios.get('http://localhost:5000/api/academic/semesters', config),
-                axios.get('http://localhost:5000/api/academic/cgpa', config)
+                axios.get(`${API_URL}/api/academic/semesters`, config),
+                axios.get(`${API_URL}/api/academic/cgpa`, config)
             ]);
 
             setSemesters(semRes.data);
@@ -42,7 +43,7 @@ const Dashboard = () => {
     const handleDelete = async () => {
         try {
             const token = localStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/academic/semester/${selectedSemId}`, {
+            await axios.delete(`${API_URL}/api/academic/semester/${selectedSemId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchData(); // Refresh data

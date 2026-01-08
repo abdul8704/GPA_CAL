@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config';
 
 const CGPACalculator = () => {
     const [data, setData] = useState({ cgpa: 0, semestersCount: 0, totalCredits: 0 });
@@ -14,8 +15,8 @@ const CGPACalculator = () => {
         const fetchData = async () => {
             try {
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const cgpaRes = await axios.get('http://localhost:5000/api/academic/cgpa', config);
-                const semRes = await axios.get('http://localhost:5000/api/academic/semesters', config);
+                const cgpaRes = await axios.get(`${API_URL}/api/academic/cgpa`, config);
+                const semRes = await axios.get(`${API_URL}/api/academic/semesters`, config);
                 setData(cgpaRes.data);
                 setSemesters(semRes.data);
             } catch (err) {

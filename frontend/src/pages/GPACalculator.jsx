@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config';
 
 const GPACalculator = () => {
     const location = useLocation();
@@ -64,9 +65,9 @@ const GPACalculator = () => {
             const headers = { Authorization: `Bearer ${token}` };
 
             if (editMode) {
-                await axios.put(`http://localhost:5000/api/academic/semester/${editId}`, payload, { headers });
+                await axios.put(`${API_URL}/api/academic/semester/${editId}`, payload, { headers });
             } else {
-                await axios.post('http://localhost:5000/api/academic/semester', payload, { headers });
+                await axios.post(`${API_URL}/api/academic/semester`, payload, { headers });
             }
             navigate('/dashboard');
         } catch (err) {

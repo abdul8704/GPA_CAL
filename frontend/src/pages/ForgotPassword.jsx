@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { Link, useNavigate } from 'react-router-dom';
 
 const ForgotPassword = () => {
@@ -15,7 +16,7 @@ const ForgotPassword = () => {
         e.preventDefault();
         setError(''); setMessage('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/forgot-password', { email });
+            const res = await axios.post(`${API_URL}/api/auth/forgot-password`, { email });
             setMessage(res.data.message);
             setStep(2);
         } catch (err) {
@@ -27,8 +28,9 @@ const ForgotPassword = () => {
         e.preventDefault();
         setError(''); setMessage('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/verify-otp', { email, otp });
+            const res = await axios.post(`${API_URL}/api/auth/verify-otp`, { email, otp });
             setMessage(res.data.message);
+            setToken(res.data.token); // Store the token received from the backend
             setStep(3);
         } catch (err) {
             setError(err.response?.data?.error || 'Invalid OTP');
@@ -39,7 +41,7 @@ const ForgotPassword = () => {
         e.preventDefault();
         setError(''); setMessage('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/reset-password', { email, otp, newPassword });
+            const res = await axios.post(`${API_URL}/api/auth/reset-password`, { token, newPassword });
             alert(res.data.message);
             navigate('/login');
         } catch (err) {
